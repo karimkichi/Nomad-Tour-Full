@@ -1200,7 +1200,7 @@ if ("IntersectionObserver" in window && !reducedMotionPreference.matches) {
       entry.target.classList.add("is-visible");
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+  }, { threshold: 0.01, rootMargin: "0px 0px -36px 0px" });
 
   revealTargets.forEach((element) => {
     element.classList.add("scroll-reveal");

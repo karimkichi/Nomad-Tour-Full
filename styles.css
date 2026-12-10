@@ -1274,7 +1274,11 @@ body { transition: background-color .25s ease, color .25s ease; }
 .theme-open-button svg circle { fill: currentColor; stroke: none; }
 .country-page-header .theme-open-button { padding: 9px 11px; font-size: 12px; }
 .theme-dialog {
-  position: relative;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
   width: min(510px, calc(100% - 28px));
   max-height: min(90vh, 700px);
   overflow-y: auto;
@@ -1319,9 +1323,10 @@ body { transition: background-color .25s ease, color .25s ease; }
   .theme-open-button span { display: none; }
   .country-page-header .theme-open-button { flex: 0 0 auto; width: 36px; padding: 7px; }
   .country-page-header { gap: 10px; }
-  .theme-dialog { padding: 34px 22px 25px; }
+  .theme-dialog { width: calc(100% - 28px); padding: 34px 22px 25px; }
   .theme-dialog h2 { font-size: 28px; }
-  .theme-choice { gap: 6px; padding: 8px 6px; font-size: 10px; }
+  .theme-options { grid-template-columns: 1fr; }
+  .theme-choice { min-height: 52px; gap: 9px; padding: 9px 10px; font-size: 12px; }
   .theme-swatch { flex-basis: 24px; width: 24px; height: 24px; }
 }
 
