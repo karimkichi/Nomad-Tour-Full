@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Подробная программа путешествия: фотографии, маршрут по дням и история мест.">
+  <title>Программа тура — Кочевник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="image-credits.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="tour-content.js" defer></script>
+  <script src="tour-page.js" defer></script>
+</head>
+<body class="tour-detail-body">
+  <header class="tour-detail-header">
+    <a class="tour-detail-back" href="index.html#catalog">← Все туры</a>
+    <a class="brand" href="index.html#home" aria-label="Кочевник — главная">
+      <span class="brand-mark" aria-hidden="true">К</span>
+      <span class="brand-name">Кочевник<span class="brand-dot">.</span></span>
+    </a>
+    <a class="tour-detail-country-link" href="index.html#countries">Все направления <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="tour-detail-main" id="tour-detail" aria-live="polite">
+    <p class="country-page-loading">Загружаем программу тура…</p>
+  </main>
+  <footer class="tour-detail-footer">
+    <a class="brand" href="index.html#home" aria-label="Кочевник — главная">
+      <span class="brand-mark" aria-hidden="true">К</span>
+      <span class="brand-name">Кочевник<span class="brand-dot">.</span></span>
+    </a>
+    <a href="index.html#catalog">Вернуться к турам <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

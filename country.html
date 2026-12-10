@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Путеводитель «Кочевника»: история, места и авторские маршруты по странам Средней Азии и Китаю.">
+  <title>Страна и маршруты — Кочевник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="image-credits.js" defer></script>
+  <script src="country-page.js" defer></script>
+  <script src="theme.js" defer></script>
+</head>
+<body class="country-page-body">
+  <header class="country-page-header">
+  <a class="country-back-link" href="index.html#countries">← Все страны</a>
+    <a class="brand" href="index.html#home" aria-label="Кочевник — главная">
+      <span class="brand-mark" aria-hidden="true">К</span>
+      <span class="brand-name">Кочевник<span class="brand-dot">.</span></span>
+    </a>
+    <button class="theme-open-button" type="button" data-open-theme aria-label="Настроить цвета сайта" title="Настроить цвета сайта">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.1 2.1 0 0 0 1.6-3.5 1.1 1.1 0 0 1 .8-1.9H17a4 4 0 0 0 4-4c0-4.7-4-8.6-9-8.6Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/><circle cx="17" cy="11" r="1"/></svg>
+      <span>Цвета</span>
+    </button>
+  </header>
+  <main id="country-detail" class="country-detail" aria-live="polite">
+    <p class="country-page-loading">Загружаем путеводитель…</p>
+  </main>
+  <footer class="country-page-footer">
+    <a class="brand" href="index.html#home" aria-label="Кочевник — главная">
+      <span class="brand-mark" aria-hidden="true">К</span>
+      <span class="brand-name">Кочевник<span class="brand-dot">.</span></span>
+    </a>
+    <a href="index.html#catalog">Все туры <span aria-hidden="true">↗</span></a>
+  </footer>
+  <dialog class="theme-dialog" id="theme-dialog" aria-labelledby="theme-title">
+    <button class="dialog-close" type="button" data-close-theme aria-label="Закрыть настройки">×</button>
+    <p class="eyebrow"><span class="eyebrow-line"></span> Персонализация</p>
+    <h2 id="theme-title">Выберите настроение сайта</h2>
+    <p class="theme-description">Цветовая палитра сохранится в этом браузере.</p>
+    <fieldset class="theme-options">
+      <legend class="sr-only">Цветовая тема</legend>
+      <label class="theme-choice">
+        <input type="radio" name="site-theme" value="silk">
+        <span class="theme-swatch theme-swatch-silk" aria-hidden="true"></span><span>Шёлковый путь</span>
+      </label>
+      <label class="theme-choice">
+        <input type="radio" name="site-theme" value="lagoon">
+        <span class="theme-swatch theme-swatch-lagoon" aria-hidden="true"></span><span>Бирюзовый оазис</span>
+      </label>
+      <label class="theme-choice">
+        <input type="radio" name="site-theme" value="sunset">
+        <span class="theme-swatch theme-swatch-sunset" aria-hidden="true"></span><span>Пустынный закат</span>
+      </label>
+      <label class="theme-choice">
+        <input type="radio" name="site-theme" value="lavender">
+        <span class="theme-swatch theme-swatch-lavender" aria-hidden="true"></span><span>Горная лаванда</span>
+      </label>
+    </fieldset>
+    <p class="theme-status" id="theme-status" role="status" aria-live="polite"></p>
+    <button class="theme-reset" type="button" data-reset-theme>Вернуть исходные цвета</button>
+  </dialog>
+</body>
+</html>
