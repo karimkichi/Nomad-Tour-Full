@@ -2639,3 +2639,36 @@ body { font-size: 16px; line-height: 1.65; }
   }
 }
 
+.google-translate-widget {
+  width: fit-content;
+  min-height: 18px;
+  margin: 8px 14px 14px auto;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.google-translate-widget select.goog-te-combo {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.google-translate-widget .goog-te-gadget {
+  font-size: 10px !important;
+}
+
+.google-translate-status {
+  max-width: min(520px, calc(100% - 28px));
+  margin: 0 14px 16px auto;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+

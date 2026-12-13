@@ -10,6 +10,16 @@
     en: { label: "English", locale: "en" }
   };
   const languageOrder = ["ru", "kk", "ky", "tg", "tk", "uz", "zh-CN", "en"];
+  const languagePickerLabels = {
+    ru: { full: "RU · Русский", compact: "RUS" },
+    kk: { full: "KK · Қазақша", compact: "KAZ" },
+    ky: { full: "KY · Кыргызча", compact: "KYR" },
+    tg: { full: "TG · Тоҷикӣ", compact: "TAJ" },
+    tk: { full: "TK · Türkmençe", compact: "TKM" },
+    uz: { full: "UZ · O‘zbekcha", compact: "UZB" },
+    "zh-CN": { full: "中文", compact: "CHN" },
+    en: { full: "EN · English", compact: "ENG" }
+  };
   const translationRows = [
     ["Главная", "Home", "首页", "Басты бет", "Башкы бет", "Bosh sahifa", "Саҳифаи асосӣ", "Baş sahypa"],
     ["Страны", "Countries", "国家", "Елдер", "Өлкөлөр", "Mamlakatlar", "Кишварҳо", "Ýurtlar"],
@@ -194,6 +204,19 @@
   const originalPageTitle = document.title;
   const phrase = (text, language) => translations[language]?.[text] || text;
   const originalMetaDescription = document.querySelector('meta[name="description"]')?.content;
+  const compactLanguagePicker = window.matchMedia("(max-width: 640px)");
+  const updateLanguagePickerLabels = () => {
+    document.querySelectorAll("[data-language-picker] option").forEach((option) => {
+      const labels = languagePickerLabels[option.value];
+      if (labels) option.textContent = compactLanguagePicker.matches ? labels.compact : labels.full;
+    });
+  };
+  updateLanguagePickerLabels();
+  if (compactLanguagePicker.addEventListener) {
+    compactLanguagePicker.addEventListener("change", updateLanguagePickerLabels);
+  } else {
+    compactLanguagePicker.addListener(updateLanguagePickerLabels);
+  }
 
   const translateNode = (node, language) => {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -230,6 +253,7 @@
     document.querySelectorAll("[data-language-picker]").forEach((picker) => {
       picker.value = selected;
     });
+    updateLanguagePickerLabels();
     translateNode(document.body, selected);
     const richElement = document.querySelector("[data-language-rich='hero-title']");
     if (richElement && richTranslations[selected]) {
