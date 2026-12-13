@@ -126,6 +126,9 @@ const countryExists = Object.prototype.hasOwnProperty.call(countryDetails, count
 const country = countryExists ? countryDetails[countryKey] : null;
 const detailRoot = document.querySelector("#country-detail");
 const formatDays = (days) => {
+  if (window.NomadI18n && window.NomadI18n.language !== "ru") {
+    return window.NomadI18n.formatDays(days);
+  }
   const lastTwoDigits = days % 100;
   const lastDigit = days % 10;
   const unit = lastTwoDigits >= 11 && lastTwoDigits <= 14

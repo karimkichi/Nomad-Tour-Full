@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="language.js" defer></script>
   <script src="image-credits.js" defer></script>
   <script src="tour-content.js" defer></script>
   <script src="script.js" defer></script>
@@ -34,6 +35,15 @@
       <a href="#contacts">Контакты</a>
     </nav>
     <div class="header-actions">
+      <label class="language-picker" aria-label="Язык сайта">
+        <span class="sr-only">Язык сайта</span>
+        <select data-language-picker aria-label="Язык сайта">
+          <option value="ru">RU · Русский</option><option value="kk">KK · Қазақша</option>
+          <option value="ky">KY · Кыргызча</option><option value="tg">TG · Тоҷикӣ</option>
+          <option value="tk">TK · Türkmençe</option><option value="uz">UZ · O‘zbekcha</option>
+          <option value="zh-CN">中文</option><option value="en">EN · English</option>
+        </select>
+      </label>
       <button class="theme-open-button" type="button" data-open-theme aria-label="Настроить цвета сайта" title="Настроить цвета сайта">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2.1 2.1 0 0 0 1.6-3.5 1.1 1.1 0 0 1 .8-1.9H17a4 4 0 0 0 4-4c0-4.7-4-8.6-9-8.6Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/><circle cx="17" cy="11" r="1"/></svg>
         <span>Цвета</span>
@@ -49,7 +59,7 @@
     <section class="hero" id="home">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> Кочевник · сезон 2027</p>
-        <h1>Откройте сердце<br>Великого <em>Шёлкового пути.</em></h1>
+        <h1 data-language-rich="hero-title">Откройте сердце<br>Великого <em>Шёлкового пути.</em></h1>
         <p class="hero-description">Авторские путешествия по Средней Азии и Китаю — с местными гидами, небольшими группами и временем на настоящие открытия.</p>
         <div class="hero-actions">
           <a class="button button-dark" href="#catalog">Смотреть туры <span aria-hidden="true">↗</span></a>

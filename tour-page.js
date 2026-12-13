@@ -37,8 +37,14 @@ if (!selectedTour) {
     throw new Error(`Tour details are incomplete for ${selectedTour.id}.`);
   }
 
-  const countryName = window.NomadTourData.countryNames[selectedTour.country];
-  const tourType = window.NomadTourData.tourTypes[selectedTour.type];
+  const countryName = window.NomadI18n
+    ? window.NomadI18n.translate(window.NomadTourData.countryNames[selectedTour.country])
+    : window.NomadTourData.countryNames[selectedTour.country];
+  const tourType = window.NomadI18n
+    ? window.NomadI18n.translate(window.NomadTourData.tourTypes[selectedTour.type])
+    : window.NomadTourData.tourTypes[selectedTour.type];
+  const tourTitle = window.NomadI18n ? window.NomadI18n.translate(selectedTour.title) : selectedTour.title;
+  const tourDate = window.NomadI18n ? window.NomadI18n.formatDate(selectedTour.date) : selectedTour.date;
   const background = tourBackgrounds[selectedTour.country];
   const photoCards = details.gallery.map((photo, index) => `
     <figure class="tour-detail-photo">
@@ -48,21 +54,21 @@ if (!selectedTour) {
     </figure>
   `).join("");
   const itinerary = selectedTour.program.map((day, index) => `
-    <li><span>День ${String(index + 1).padStart(2, "0")}</span><p>${escapeTourPageHtml(day)}</p></li>
+    <li><span>${window.NomadI18n ? window.NomadI18n.translate("День") : "День"} ${String(index + 1).padStart(2, "0")}</span><p>${escapeTourPageHtml(day)}</p></li>
   `).join("");
   const included = selectedTour.included.map((item) => `<li>${escapeTourPageHtml(item)}</li>`).join("");
   const bookingUrl = `index.html?country=${encodeURIComponent(selectedTour.country)}&amp;tour=${encodeURIComponent(selectedTour.id)}#catalog`;
 
-  document.title = `${selectedTour.title} — программа тура | Кочевник`;
+  document.title = `${tourTitle} — ${window.NomadI18n ? window.NomadI18n.translate("Программа тура") : "программа тура"} | Кочевник`;
   tourDetailRoot.innerHTML = `
     <section class="tour-detail-hero" style="--tour-cover: url('${escapeTourPageHtml(background)}')">
       <div class="tour-detail-hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> ${escapeTourPageHtml(countryName)} · ${escapeTourPageHtml(tourType)}</p>
-        <h1>${escapeTourPageHtml(selectedTour.title)}</h1>
+        <h1>${escapeTourPageHtml(tourTitle)}</h1>
         <p class="tour-detail-purpose">${escapeTourPageHtml(details.purpose)}</p>
         <div class="tour-detail-facts">
-          <span>${selectedTour.days} дней</span>
-          <span>Выезд: ${escapeTourPageHtml(selectedTour.date)}</span>
+          <span>${window.NomadI18n ? window.NomadI18n.formatDays(selectedTour.days) : `${selectedTour.days} дней`}</span>
+          <span>${window.NomadI18n ? window.NomadI18n.translate("Выезд:") : "Выезд:"} ${escapeTourPageHtml(tourDate)}</span>
           <span>от ${formatTourPagePrice(selectedTour.price)} / человек</span>
         </div>
         <a class="button button-dark" href="${bookingUrl}">Выбрать этот тур <span aria-hidden="true">↗</span></a>

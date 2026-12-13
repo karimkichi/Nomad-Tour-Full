@@ -1,6 +1,8 @@
 # Развёртывание сайта «Кочевник»
 
-Сайт статический: сборка не нужна. `index.html`, `сайт.html`, `country.html`, `tour.html`, `styles.css`, `script.js`, `country-page.js`, `tour-page.js`, `tour-content.js`, `image-credits.js`, `theme.js` и папку `assets/` нужно загрузить вместе, сохранив структуру каталогов и относительные пути.
+Сайт статический: сборка не нужна. `index.html`, `сайт.html`, `country.html`, `tour.html`, `styles.css`, `script.js`, `country-page.js`, `tour-page.js`, `tour-content.js`, `image-credits.js`, `language.js`, `theme.js` и папку `assets/` нужно загрузить вместе, сохранив структуру каталогов и относительные пути.
+
+Переключатель языка доступен в шапке главной страницы, путеводителей и программ туров. Выбор сохраняется в браузере; переведённые строки находятся локально в `language.js`, внешние сервисы для переключения не используются.
 
 ## Запуск в Windows без VS Code
 

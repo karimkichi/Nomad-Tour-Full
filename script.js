@@ -318,6 +318,7 @@ const tours = [
     program: ["Прибытие в Пекин и прогулка по площади Тяньаньмэнь", "Запретный город, Храм Неба и кварталы хутунов", "Утренний рынок, местная кухня и отъезд"],
     included: ["Проживание 2 ночи", "Завтраки", "Городской транспорт по программе", "Экскурсии с местным гидом"]
   }
+
 ];
 
 const tourInterests = {
@@ -581,6 +582,9 @@ function formatCurrency(value) {
 }
 
 function formatDays(days) {
+  if (window.NomadI18n && window.NomadI18n.language !== "ru") {
+    return window.NomadI18n.formatDays(days);
+  }
   const lastTwoDigits = days % 100;
   const lastDigit = days % 10;
   const word = lastTwoDigits >= 11 && lastTwoDigits <= 14
@@ -591,6 +595,10 @@ function formatDays(days) {
         ? "дня"
         : "дней";
   return `${days} ${word}`;
+}
+
+function formatTourDate(date) {
+  return window.NomadI18n ? window.NomadI18n.formatDate(date) : date;
 }
 
 function formatCommentCount(count) {
@@ -644,6 +652,9 @@ function getToursMatchingFilters(excludedFilter = "", includeFavorites = true) {
 }
 
 function formatTourCount(count) {
+  if (window.NomadI18n && window.NomadI18n.language !== "ru") {
+    return window.NomadI18n.formatTourCount(count);
+  }
   const lastTwoDigits = count % 100;
   const lastDigit = count % 10;
   const word = lastTwoDigits >= 11 && lastTwoDigits <= 14
@@ -713,8 +724,10 @@ function renderTours() {
   if (sortFilter.value === "price-desc") visibleTours = [...visibleTours].sort((a, b) => b.price - a.price);
 
   catalogCount.textContent = favoritesOnly
-    ? `Избранное · ${visibleTours.length} тур(ов)`
-    : `Найдено туров: ${visibleTours.length}`;
+    ? `${window.NomadI18n ? window.NomadI18n.translate("Избранное") : "Избранное"} · ${formatTourCount(visibleTours.length)}`
+    : window.NomadI18n
+      ? window.NomadI18n.formatCatalogCount(visibleTours.length)
+      : `Найдено туров: ${visibleTours.length}`;
 
   if (visibleTours.length === 0) {
     activeTourGalleryTimers.forEach((timer) => window.clearInterval(timer));
@@ -744,7 +757,7 @@ function renderTours() {
       <div class="tour-info">
         <div class="tour-location"><span>${escapeHtml(tourTypes[tour.type])}</span><span class="tour-rating"><span>★</span> 4.9</span></div>
         <h3>${escapeHtml(tour.title)}</h3>
-        <div class="tour-meta"><span>${formatDays(tour.days)} · выезд ${escapeHtml(tour.date)}</span><span class="tour-price">${formatCurrency(tour.price)} <small>/ чел.</small></span></div>
+        <div class="tour-meta"><span>${formatDays(tour.days)} · выезд ${escapeHtml(formatTourDate(tour.date))}</span><span class="tour-price">${formatCurrency(tour.price)} <small>/ чел.</small></span></div>
         <div class="tour-card-actions">
           <a class="tour-book tour-program-button" href="tour.html?tour=${encodeURIComponent(tour.id)}">Программа тура</a>
           <button class="tour-book tour-book-button" type="button" data-book-tour="${tour.id}">Забронировать</button>
@@ -753,6 +766,8 @@ function renderTours() {
     </article>
   `).join("");
 }
+
+document.addEventListener("nomad:language-change", renderTours);
 
 function updateFavoritesCount() {
   favoritesCount.textContent = String(favorites.size);
@@ -793,12 +808,13 @@ function syncFilters(country, type = "all", budget = "all") {
 }
 
 function renderProgram(tour) {
-  const programDays = tour.program.map((day, index) => `<li><span>День ${index + 1}</span><p>${escapeHtml(day)}</p></li>`).join("");
+  const dayLabel = window.NomadI18n ? window.NomadI18n.translate("День") : "День";
+  const programDays = tour.program.map((day, index) => `<li><span>${dayLabel} ${index + 1}</span><p>${escapeHtml(day)}</p></li>`).join("");
   const included = tour.included.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
   document.querySelector("#tour-dialog-content").innerHTML = `
     <p class="eyebrow"><span class="eyebrow-line"></span> ${escapeHtml(countryNames[tour.country])} · ${formatDays(tour.days)}</p>
     <h2 id="tour-dialog-title">${escapeHtml(tour.title)}</h2>
-    <p class="tour-dialog-date">Ближайший выезд: ${escapeHtml(tour.date)} · от ${formatCurrency(tour.price)} за человека</p>
+    <p class="tour-dialog-date">Ближайший выезд: ${escapeHtml(formatTourDate(tour.date))} · от ${formatCurrency(tour.price)} за человека</p>
     <h3>Программа по дням</h3><ol class="itinerary-list">${programDays}</ol>
     <h3>В стоимость включено</h3><ul class="included-list">${included}</ul>
   `;
